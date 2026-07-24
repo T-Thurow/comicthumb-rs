@@ -4,7 +4,7 @@ use regex::Regex;
 
 pub fn guess_cover(files: &[String]) -> Option<String> {
     let sorted = alphanumeric_sort(files);
-    let ext_re = Regex::new(r"\.(jpg|jpeg|png|gif|tif|tiff|webp)\s*$").unwrap();
+    let ext_re = Regex::new(r"\.(jpg|jpeg|png|gif|tif|tiff|webp|avif)\s*$").unwrap();
     let front_re = Regex::new(r"(cover|front)").unwrap();
 
     let images = sorted
