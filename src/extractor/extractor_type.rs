@@ -6,12 +6,12 @@ use std::{
 
 #[derive(Copy, Clone, Debug)]
 pub enum ZipType {
-    ZIP,
-    RAR,
-    TAR,
-    GZIP,
-    BZIP2,
-    UNKNOWN,
+    Zip,
+    Rar,
+    Tar,
+    Gzip,
+    Bzip2,
+    Unknown,
 }
 
 pub fn archive_mime_type(path: &str) -> io::Result<ZipType> {
@@ -21,20 +21,20 @@ pub fn archive_mime_type(path: &str) -> io::Result<ZipType> {
 
         file.read_exact(&mut magic)?;
 
-        if &magic[..4] == [80, 75, 3, 4] {
-            return Ok(ZipType::ZIP);
+        if magic[..4] == [80, 75, 3, 4] {
+            return Ok(ZipType::Zip);
         }
 
         if &magic[..4] == b"Rar!" {
-            return Ok(ZipType::RAR);
+            return Ok(ZipType::Rar);
         }
 
         if &magic[..2] == b"BZ" {
-            return Ok(ZipType::BZIP2);
+            return Ok(ZipType::Bzip2);
         }
 
         if &magic[..2] == b"\x1F\x8B" {
-            return Ok(ZipType::GZIP);
+            return Ok(ZipType::Gzip);
         }
 
         let mut ustar = [0; 6];
@@ -42,8 +42,8 @@ pub fn archive_mime_type(path: &str) -> io::Result<ZipType> {
         file.read_exact(&mut ustar)?;
 
         if &ustar[..6] == b"ustar\0" {
-            return Ok(ZipType::TAR);
+            return Ok(ZipType::Tar);
         }
     }
-    Ok(ZipType::UNKNOWN)
+    Ok(ZipType::Unknown)
 }
