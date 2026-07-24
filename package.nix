@@ -1,12 +1,15 @@
 {
   lib,
   fetchFromGitHub,
-  rustPlatform
+  rustPlatform,
+  pkg-config,
+  cmake,
+  dav1d
 }:
 let
   name = "comicthumb-rs";
   pname = "comicthumb";
-  version = "0.1.0";
+  version = "0.1.1";
 
   src = ./.;
 in
@@ -16,6 +19,15 @@ rustPlatform.buildRustPackage {
   cargoLock = {
     lockFile = ./Cargo.lock;
   };
+
+  nativeBuildInputs = [
+    pkg-config
+    cmake
+  ];
+
+  buildInputs = [
+    dav1d.dev
+  ];
 
   preInstall = ''
       mkdir -p $out/share/thumbnailers

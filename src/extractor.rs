@@ -18,13 +18,13 @@ pub trait Extractor {
 }
 
 pub fn get_extractor(src: &str) -> std::io::Result<Box<dyn Extractor>> {
-    let archive_type = archive_mime_type(&src)?;
+    let archive_type = archive_mime_type(src)?;
     match archive_type {
-        ZipType::ZIP => Ok(Box::new(ZipExtractor::new(src))),
-        ZipType::TAR => Ok(Box::new(TarExtractor::new(src))),
-        ZipType::GZIP => Ok(Box::new(GzipExtractor::new(src))),
-        ZipType::BZIP2 => Ok(Box::new(Bzip2Extractor::new(src))),
-        ZipType::RAR => Ok(Box::new(RarExtractor::new(src))),
+        ZipType::Zip => Ok(Box::new(ZipExtractor::new(src))),
+        ZipType::Tar => Ok(Box::new(TarExtractor::new(src))),
+        ZipType::Gzip => Ok(Box::new(GzipExtractor::new(src))),
+        ZipType::Bzip2 => Ok(Box::new(Bzip2Extractor::new(src))),
+        ZipType::Rar => Ok(Box::new(RarExtractor::new(src))),
         _ => Err(std::io::Error::other("Unknown Archive")),
     }
 }

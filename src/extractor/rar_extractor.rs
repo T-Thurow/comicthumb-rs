@@ -1,6 +1,5 @@
 use crate::extractor::Extractor;
 use std::io;
-use unrar;
 
 pub struct RarExtractor {
     src: String,

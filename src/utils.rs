@@ -2,9 +2,9 @@ use alphanumeric_sort::sort_str_slice;
 use image::{imageops::FilterType, DynamicImage};
 use regex::Regex;
 
-pub fn guess_cover(files: &Vec<String>) -> Option<String> {
+pub fn guess_cover(files: &[String]) -> Option<String> {
     let sorted = alphanumeric_sort(files);
-    let ext_re = Regex::new(r"\.(jpg|jpeg|png|gif|tif|tiff|webp)\s*$").unwrap();
+    let ext_re = Regex::new(r"\.(jpg|jpeg|png|gif|tif|tiff|webp|avif)\s*$").unwrap();
     let front_re = Regex::new(r"(cover|front)").unwrap();
 
     let images = sorted
@@ -28,8 +28,8 @@ pub fn guess_cover(files: &Vec<String>) -> Option<String> {
     None
 }
 
-pub fn alphanumeric_sort(filenames: &Vec<String>) -> Vec<String> {
-    let mut files = filenames.clone();
+pub fn alphanumeric_sort(filenames: &[String]) -> Vec<String> {
+    let mut files = filenames.to_vec();
     sort_str_slice(&mut files);
     files
 }

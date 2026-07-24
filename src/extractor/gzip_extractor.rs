@@ -4,7 +4,6 @@ use std::{
     fs,
     io::{self, Read},
 };
-use tar;
 
 pub struct GzipExtractor {
     src: String,
